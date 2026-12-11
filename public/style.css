@@ -35,6 +35,24 @@ nav { display: flex; flex-wrap: wrap; gap: 16px; }
 nav a { color: var(--accent); text-decoration: none; }
 nav a:hover { text-decoration: underline; }
 
+/* ハンバーガーボタン: 狭い画面でだけ出す */
+.menu-toggle {
+  display: none;
+  margin-left: auto;
+  padding: 4px 12px;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 599px) {
+  .menu-toggle { display: block; }
+  nav { display: none; flex-direction: column; gap: 8px; width: 100%; }
+  nav.open { display: flex; }
+}
+
 main { max-width: 720px; margin: 0 auto; padding: 16px; }
 
 h1 { font-size: 1.5rem; }
